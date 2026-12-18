@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кінотека — власний API (практикум №6, демо для GitHub Pages)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>Кінотека — власний API</h1>
+    <p class="subtitle">Практична робота №6 · варіант 5 · ресурс <code>movies</code> · доменна дія <code>action=rate</code></p>
+
+    <p class="demo-note">Демо-версія для GitHub Pages: GitHub не виконує PHP і не має MySQL, тому замість справжнього
+        <code>api.php</code> тут працює його <strong>імітація в пам'яті браузера</strong> (<code>api-mock.js</code>).
+        Маршрутизація, валідація, коди статусу та формат JSON повторюють справжній код.
+        Дані скидаються після перезавантаження. Справжній PHP-код лабораторної лежить у корені репозиторію:
+        <code>api.php</code>, <code>bootstrap.php</code>, <code>lib/repository.php</code>, <code>API.md</code>.</p>
+
+    <h2>Контракт API</h2>
+    <p>Усі відповіді — JSON: <code>{"success": true, "data": ...}</code> або <code>{"success": false, "error": "..."}</code>.</p>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Метод</th><th>Запит</th><th>Опис</th><th>Коди</th></tr></thead>
+        <tbody>
+        <tr><td>GET</td><td><code>api.php?resource=movies</code></td><td>список (необов'язково <code>genre=</code>, <code>q=</code>, <code>top=N</code>)</td><td>200, 400</td></tr>
+        <tr><td>GET</td><td><code>api.php?resource=movies&amp;id=N</code></td><td>один фільм</td><td>200, 404, 400</td></tr>
+        <tr><td>POST</td><td><code>api.php?resource=movies</code></td><td>створення: <code>title, director, year, genre, rating</code></td><td>201, 400, 403</td></tr>
+        <tr><td>POST</td><td><code>api.php?resource=movies&amp;action=rate&amp;id=N</code></td><td><strong>доменна дія</strong>: додати оцінку <code>rating</code> (1–10), повернути новий середній <code>rating</code></td><td>200, 400, 403, 404</td></tr>
+        <tr><td>GET</td><td><code>api.php?resource=csrf</code></td><td>видає CSRF-токен сесії</td><td>200</td></tr>
+        <tr><td>інші методи</td><td>ресурс <code>movies</code></td><td>заголовок <code>Allow: GET, POST</code></td><td>405</td></tr>
+        <tr><td>будь-який</td><td>невідомий <code>resource</code></td><td></td><td>404</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Консоль запитів</h2>
+    <div class="console">
+        <label>Готовий запит
+            <select id="preset"></select>
+        </label>
+        <div class="row">
+            <label class="narrow">Метод
+                <select id="method">
+                    <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+                </select>
+            </label>
+            <label class="grow">URL
+                <input id="url" type="text" spellcheck="false" autocomplete="off">
+            </label>
+        </div>
+        <div class="row">
+            <label class="narrow">Тіло (Content-Type)
+                <select id="ctype">
+                    <option value="application/x-www-form-urlencoded">форма</option>
+                    <option value="application/json">JSON</option>
+                </select>
+            </label>
+            <label class="grow">Тіло запиту
+                <textarea id="body" rows="3" spellcheck="false"></textarea>
+            </label>
+        </div>
+        <div class="row">
+            <label class="narrow">CSRF-токен
+                <select id="csrf">
+                    <option value="none">без токена</option>
+                    <option value="valid">дійсний</option>
+                    <option value="bad">недійсний</option>
+                </select>
+            </label>
+            <div class="grow buttons">
+                <button id="send" type="button">Надіслати</button>
+                <button id="reset" type="button" class="secondary">Скинути дані</button>
+            </div>
+        </div>
+
+        <div id="response" class="response" hidden>
+            <div id="statusLine" class="status-line"></div>
+            <pre id="headers" class="headers"></pre>
+            <pre id="bodyOut" class="body-out"></pre>
+        </div>
+    </div>
+
+    <h2>Автоперевірка (аналог <code>tests/api_smoke.sh</code>)</h2>
+    <p>Запускає всі сценарії послідовно на чистих даних і порівнює отриманий код статусу з очікуваним.</p>
+    <p><button id="runAll" type="button">Запустити всі перевірки</button> <span id="summary" class="summary-badge"></span></p>
+    <div class="table-wrap">
+    <table id="results" hidden>
+        <thead><tr><th>Перевірка</th><th>Запит</th><th>Очікую</th><th>Отримано</th><th></th></tr></thead>
+        <tbody></tbody>
+    </table>
+    </div>
+</main>
+<script src="api-mock.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

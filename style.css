@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; background: #f4f5f7; color: #222; margin: 0; }
+main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+input, button { padding: .5rem; margin: .2rem; font-size: 1rem; }
+#search { width: 100%; box-sizing: border-box; }
+#results { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.card { background: #fff; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.card h3 { margin: 0 0 .4rem; }
+.card .meta { color: #666; font-size: .9rem; }
+.card .rating { font-weight: bold; }
+.card.new { outline: 2px solid #2e9e5b; }
+.genre-avg.updated { background: #fff3a8; }
+.message { padding: .6rem; border-radius: 6px; }
+.message.error { background: #fde2e2; color: #8a1c1c; }
+.message.ok { background: #dff5e6; color: #14532d; }
+.summary { font-weight: 600; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; }
+form.inline { display: inline; }
